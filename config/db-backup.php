@@ -95,6 +95,9 @@ return [
             '--routines',
             '--triggers',
             '--no-tablespaces',
+            // Skips the global read lock MySQL 8.0.32+ takes on GTID servers, which
+            // needs RELOAD. MySQL only: remove it if the binary is mariadb-dump.
+            '--set-gtid-purged=OFF',
         ],
         // Table names to leave out, e.g. ['sessions', 'cache', 'jobs'].
         'exclude_tables' => [],
