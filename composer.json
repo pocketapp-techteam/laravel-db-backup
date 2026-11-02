@@ -1,0 +1,36 @@
+{
+    "name": "pocketapp/laravel-db-backup",
+    "description": "Back up a Laravel app's database to a zip and email it as an attachment. Laravel 8 to 13.",
+    "type": "library",
+    "license": "proprietary",
+    "keywords": ["laravel", "backup", "database", "mysqldump", "pg_dump"],
+    "authors": [
+        {
+            "name": "PocketApp PHP Team",
+            "email": "phpteam@pocketapp.co.uk"
+        }
+    ],
+    "require": {
+        "php": "^7.3|^8.0",
+        "ext-zip": "*",
+        "illuminate/console": "^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/database": "^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/mail": "^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/support": "^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
+        "symfony/process": "^5.1|^6.0|^7.0|^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "PocketApp\\DbBackup\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "PocketApp\\DbBackup\\DbBackupServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
