@@ -26,6 +26,53 @@ composer config repositories.db-backup vcs git@github.com:pocketapp-techteam/lar
 composer require pocketapp/laravel-db-backup:^1.0
 ```
 
+That pulls over SSH, so the machine needs an SSH key with access to the repo (your own, or a read-only deploy key on servers).
+
+### From Git over HTTPS (username + token)
+
+For a server or CI without an SSH key. GitHub doesn't accept account passwords here, so the "password" is a token:
+
+1. Create a fine-grained token at GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens (https://github.com/settings/personal-access-tokens/new):
+   - **Resource owner:** `pocketapp-techteam` (the organisation may have to approve the token)
+   - **Repository access:** only `laravel-db-backup`
+   - **Permissions:** Contents → Read-only
+2. Give Composer your GitHub username and the token:
+
+   ```bash
+   # this project only: writes auth.json, which must be in .gitignore
+   composer config http-basic.github.com <github-username> <token>
+
+   # or once for every project on this machine
+   composer config --global http-basic.github.com <github-username> <token>
+   ```
+
+3. Add the repo by its HTTPS URL and install:
+
+   ```bash
+   composer config repositories.db-backup vcs https://github.com/pocketapp-techteam/laravel-db-backup.git
+   composer require pocketapp/laravel-db-backup:^1.0
+   ```
+
+On CI, Forge or Envoyer, set the credentials as an environment variable instead of a file:
+
+```bash
+COMPOSER_AUTH='{"http-basic":{"github.com":{"username":"<github-username>","password":"<token>"}}}'
+```
+
+If Composer still asks for credentials, have it clone with git instead of reading through GitHub's API (git uses the same `http-basic` credentials). Edit the app's `composer.json`:
+
+```json
+"repositories": {
+    "db-backup": {
+        "type": "vcs",
+        "url": "https://github.com/pocketapp-techteam/laravel-db-backup.git",
+        "no-api": true
+    }
+}
+```
+
+Never put the token in the repository URL itself (`https://user:token@github.com/...`), because `composer.json` and `composer.lock` are committed.
+
 ### From a local folder
 
 ```bash
