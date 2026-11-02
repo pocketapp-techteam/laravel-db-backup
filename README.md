@@ -19,10 +19,10 @@ Works on **Laravel 8, 9, 10, 11, 12 and 13** (PHP 7.3+). Supports **MySQL, Maria
 
 ### From Git (recommended)
 
-Push this folder to a private repo (e.g. `git@github.com:pocketapp/laravel-db-backup.git`) and tag a release (`git tag v1.0.0 && git push --tags`). Then, in each app:
+The package lives in the private repo `git@github.com:pocketapp-techteam/laravel-db-backup.git`. In each app:
 
 ```bash
-composer config repositories.db-backup vcs git@github.com:pocketapp/laravel-db-backup.git
+composer config repositories.db-backup vcs git@github.com:pocketapp-techteam/laravel-db-backup.git
 composer require pocketapp/laravel-db-backup:^1.0
 ```
 
